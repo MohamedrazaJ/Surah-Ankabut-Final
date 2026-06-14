@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surah Al-Ankabut · Interactive Study Guide</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #030a06; font-family: Georgia, serif; color: #e8e8e8; min-height: 100vh; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    .sans { font-family: Arial, sans-serif; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const sections = [
+      {
+        id: "overview", icon: "🕌", title: "Surah Al-Ankabut", subtitle: "The Spider · Surah 29",
+        color: "#0d1f17", accent: "#4CAF82",
+        facts: [{ label: "Revelation", value: "Mecca" }, { label: "Surah No.", value: "29" }, { label: "Verses", value: "69" }, { label: "Meaning", value: "The Spider" }],
+        summary: "Surah Al-Ankabut takes its name from verse 41, where the fragile web of the spider becomes a powerful metaphor for false support beyond Allah. Revealed in Mecca during a time of great trial for the early Muslims, it weaves together themes of faith, divine testing, the missions of the prophets, and the ultimate return to Allah.",
+        themes: ["Faith & Divine Trial", "Stories of the Prophets", "Prohibition of Disputes", "Reliance on Allah"],
+        keyInsight: null,
+        points: [],
+      },
+      {
+        id: "section1", icon: "⚖️", title: "Section 1", subtitle: "Every Soul Shall Be Tried",
+        color: "#12102a", accent: "#8B7FD4", verses: "Verses 1–13",
+        summary: "The Surah opens with a profound declaration: belief alone is not enough — it must be tested. Just as gold is purified by fire, faith is revealed through trial. Allah tested those before us, and He tests us now, not to discover what He does not know, but to bring our inner truth outward into deeds. True believers strive for themselves, earning forgiveness and the rank of the righteous. Even the sacred duty to parents has limits — no one can command obedience over Allah.",
+        keyInsight: { quote: "Do people imagine that they will be left off on saying: 'We believe' and they will not be tried?", ref: "Verse 2" },
+        points: ["Trial is Allah's permanent way of treatment for all people, not just Muslims", "'Fitnah' (trial) means melting gold to separate impurity — hardship reveals true faith", "Striving benefits only oneself — all rewards return to the striver", "Obedience to parents is sacred, but cannot override obedience to Allah", "Hypocrites equate human pressure with divine punishment — true believers do not"],
+        themes: [],
+      },
+      {
+        id: "section2", icon: "🚢", title: "Section 2", subtitle: "Nuh & Ibrahim's Mission",
+        color: "#1e0e00", accent: "#D4854A", verses: "Verses 14–22",
+        summary: "950 years of tireless invitation. Prophet Nuh called his people to monotheism for almost a millennium without faltering. Then Ibrahim stands before his idol-worshipping people with two clear invitations: worship Allah, and look toward the Last Day. The motivation to worship is not worldly provision — it is the certainty of return to Allah for judgement. Travel the earth and see how Allah originates creation: the same Power that created can recreate.",
+        keyInsight: { quote: "Travel in the earth and see how He has originated the creation, then Allah brings forth the later creation.", ref: "Verse 20" },
+        points: ["Prophet Nuh preached for 950 years — the ultimate model of perseverance", "The Ark is a sign for all generations: faith separates believers from disbelievers", "Ibrahim's two pillars: Monotheism (tawhid) and Piety (taqwa)", "Idols cannot grant sustenance — seek provision from Allah alone", "Resurrection is proven by the first creation — the same Power governs both"],
+        themes: [],
+      },
+      {
+        id: "section3", icon: "🔥", title: "Section 3", subtitle: "Ibrahim and Lot",
+        color: "#1e0510", accent: "#D45A70", verses: "Verses 23–30",
+        summary: "Ibrahim thrown into the fire — and Allah makes it cool and safe. Three miracles in one event: the fire itself has no effect, it turns to safety, and a mighty crowd is helpless against one man. Lot carries his mission among a people who pioneered a great moral deviance. Their idols and false bonds of loyalty will turn to mutual cursing on the Day of Resurrection. Ibrahim migrates to Syria, carrying the torch of monotheism, and is rewarded with righteous progeny, prophethood in his lineage, and honour in this world and the next.",
+        keyInsight: { quote: "The love between you is only the life of the world. Then on the Day of Resurrection some of you shall deny the others.", ref: "Verse 25" },
+        points: ["Three miracles in Ibrahim's trial by fire: the fire, the transformation, the crowd's helplessness", "False bonds built on idols or leaders will become enmity on the Day of Resurrection", "Lot believed in Ibrahim — great personality following great personality is itself a sign", "Migration in the path of Allah is migration 'unto my Lord'", "Ibrahim's four rewards: righteous offspring, prophethood in lineage, honour in this world, rank of the Righteous in the next"],
+        themes: [],
+      },
+      {
+        id: "section4a", icon: "⚡", title: "Section 4 · Part 1", subtitle: "The Missions of the Prophets",
+        color: "#071525", accent: "#4A9FD4", verses: "Verses 31–40",
+        summary: "A panorama of divine justice. Angels arrive to Ibrahim with glad tidings of a son and the decree of punishment for Lot's people. Shu'ayb calls Madyan to worship Allah and not corrupt the earth — they disbelieve and the earthquake seizes them. 'Ad and Thamud: Satan beautified their deeds until there was no road back. Korah (wealth and pride), Pharaoh (tyrannical power), Haman (servant of oppression) — each destroyed by the very things that sustained them. Allah did not wrong them; they wronged themselves.",
+        keyInsight: { quote: "And it was not Allah to do injustice to them, but they unto their own selves did injustice.", ref: "Verse 40" },
+        points: ["Angels carried glad tidings AND punishment — the same messengers served both missions", "Shu'ayb's three commands: worship Allah, believe in the Last Day, do not corrupt the earth", "Satan's ornament of sin: he makes evil seem beautiful until the road back closes", "Korah = wealth without gratitude; Pharaoh = power without submission; Haman = complicity", "Each punishment matched the people — wind, earthquake, swallowing earth, drowning"],
+        themes: [],
+      },
+      {
+        id: "section4b", icon: "🕷️", title: "Section 4 · Part 2", subtitle: "The Spider's Web",
+        color: "#111100", accent: "#C8C820", verses: "Verses 41–44",
+        summary: "The Surah's signature image: the spider's web. Those who take guardians besides Allah are like a spider who builds a house — it appears to be a home, but it has no walls, no ceiling, no door. The mildest wind tears it, a few raindrops destroy it. False supports — wealth, power, idols, arrogant leaders — offer the same illusion of shelter. Yet the web itself is a marvel of creation: 500 metres of silk from a pinhead cavity. The weakness is in the reliance, not the creature. Only those who rely on Allah rely on something unbreakable.",
+        keyInsight: { quote: "Verily the frailest of all houses is the house of the spider, if they but know.", ref: "Verse 41" },
+        points: ["The spider's web: neither wall, ceiling, nor door — no real protection from any event", "Pharaoh's crown, Korah's treasure, kings' castles — all spider webs before the storm", "The web itself is a wonder: each spider produces ~500m of silk from microscopic cavities", "Over 20,000 species of spider exist — creation's detail points to the Creator", "The parables of the Qur'an are understood only by the learned — elegance matched to purpose"],
+        themes: [],
+      },
+    ];
+
+    const navLabels = {
+      overview: "Overview",
+      section1: "Section 1",
+      section2: "Section 2",
+      section3: "Section 3",
+      section4a: "Section 4 · Part 1",
+      section4b: "Section 4 · Part 2",
+    };
+
+    function SpiderWeb() {
+      return (
+        <svg viewBox="0 0 200 200" style={{ width: 96, height: 96, opacity: 0.15, position: "absolute", top: 8, right: 8, pointerEvents: "none" }} fill="none">
+          <g stroke="#C8C820" strokeWidth="0.6">
+            <line x1="100" y1="100" x2="100" y2="10" />
+            <line x1="100" y1="100" x2="170" y2="45" />
+            <line x1="100" y1="100" x2="190" y2="130" />
+            <line x1="100" y1="100" x2="145" y2="190" />
+            <line x1="100" y1="100" x2="55" y2="190" />
+            <line x1="100" y1="100" x2="10" y2="130" />
+            <line x1="100" y1="100" x2="30" y2="45" />
+            <circle cx="100" cy="100" r="20" />
+            <circle cx="100" cy="100" r="40" />
+            <circle cx="100" cy="100" r="65" />
+            <circle cx="100" cy="100" r="88" />
+          </g>
+        </svg>
+      );
+    }
+
+    function App() {
+      const [active, setActive] = useState("overview");
+      const cur = sections.find(s => s.id === active);
+      const idx = sections.findIndex(s => s.id === active);
+
+      return (
+        <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+          {/* Header */}
+          <div style={{ background: "linear-gradient(135deg,#0d1f17 0%,#06080f 100%)", borderBottom: "1px solid #1f2937", padding: "28px 24px 20px", position: "relative", overflow: "hidden" }}>
+            <SpiderWeb />
+            <div style={{ maxWidth: 720, margin: "0 auto" }}>
+              <p className="sans" style={{ fontSize: 11, letterSpacing: "0.12em", color: "#4CAF82", textTransform: "uppercase", marginBottom: 6 }}>Interactive Study Guide</p>
+              <h1 style={{ fontSize: 30, fontWeight: "bold", marginBottom: 4, letterSpacing: "-0.02em" }}>Surah Al-Ankabut</h1>
+              <p className="sans" style={{ color: "#9ca3af", fontSize: 13 }}>The Spider · Chapter 29 · 69 Verses · Revealed in Mecca</p>
+            </div>
+          </div>
+
+          {/* Nav */}
+          <div className="scrollbar-hide sans" style={{ display: "flex", gap: 6, padding: "10px 16px", background: "#030a06", borderBottom: "1px solid #1f2937", overflowX: "auto", flexShrink: 0 }}>
+            {sections.map(s => (
+              <button key={s.id} onClick={() => setActive(s.id)}
+                style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 6, padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 500, cursor: "pointer", transition: "all 0.2s", whiteSpace: "nowrap", background: active === s.id ? s.accent : "transparent", color: active === s.id ? "#000" : "#9ca3af", border: `1px solid ${active === s.id ? s.accent : "#374151"}`, fontFamily: "Arial, sans-serif" }}>
+                <span>{s.icon}</span>
+                <span>{navLabels[s.id]}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Content */}
+          <div style={{ flex: 1, padding: "20px 16px", maxWidth: 760, margin: "0 auto", width: "100%" }}>
+            {/* Hero card */}
+            <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 20, padding: "24px 24px 20px", background: `linear-gradient(135deg, ${cur.color} 0%, #06080f 100%)`, border: `1px solid ${cur.accent}30`, position: "relative" }}>
+              <div style={{ fontSize: 40, marginBottom: 12 }}>{cur.icon}</div>
+              <div className="sans" style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: cur.accent, marginBottom: 6 }}>{cur.verses || "Surah Overview"}</div>
+              <h2 style={{ fontSize: 24, fontWeight: "bold", marginBottom: 4 }}>{cur.title}</h2>
+              <p style={{ color: "#d1d5db", fontSize: 15 }}>{cur.subtitle}</p>
+            </div>
+
+            {/* Facts grid (overview) */}
+            {cur.facts && cur.facts.length > 0 && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 }}>
+                {cur.facts.map(f => (
+                  <div key={f.label} style={{ background: "#111827", border: "1px solid #1f2937", borderRadius: 12, padding: "16px 12px", textAlign: "center" }}>
+                    <div style={{ fontSize: 22, fontWeight: "bold", color: cur.accent }}>{f.value}</div>
+                    <div className="sans" style={{ fontSize: 11, color: "#6b7280", marginTop: 4 }}>{f.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Summary */}
+            <div style={{ background: "#0f1923", border: "1px solid #1f2937", borderRadius: 12, padding: "18px 20px", marginBottom: 20, fontSize: 15, lineHeight: 1.7, color: "#d1d5db" }}>
+              {cur.summary}
+            </div>
+
+            {/* Themes (overview) */}
+            {cur.themes && cur.themes.length > 0 && (
+              <div style={{ marginBottom: 20 }}>
+                <p className="sans" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280", marginBottom: 10 }}>Core Themes</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {cur.themes.map(t => (
+                    <span key={t} className="sans" style={{ padding: "7px 14px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: `${cur.accent}18`, color: cur.accent, border: `1px solid ${cur.accent}40` }}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Key Insight */}
+            {cur.keyInsight && (
+              <div style={{ marginBottom: 20 }}>
+                <p className="sans" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280", marginBottom: 10 }}>Key Verse</p>
+                <div style={{ background: `${cur.accent}10`, border: `1px solid ${cur.accent}40`, borderRadius: 12, padding: "18px 20px 14px", position: "relative", overflow: "hidden" }}>
+                  <span style={{ position: "absolute", top: -4, left: 8, fontSize: 48, color: cur.accent, opacity: 0.2, fontFamily: "Georgia, serif" }}>"</span>
+                  <p style={{ fontStyle: "italic", lineHeight: 1.65, color: "#e5e7eb", fontSize: 15, paddingLeft: 8, marginBottom: 8 }}>{cur.keyInsight.quote}</p>
+                  <p className="sans" style={{ fontSize: 12, fontWeight: 600, color: cur.accent, paddingLeft: 8 }}>— {cur.keyInsight.ref}</p>
+                </div>
+              </div>
+            )}
+
+            {/* Key Points */}
+            {cur.points && cur.points.length > 0 && (
+              <div style={{ marginBottom: 20 }}>
+                <p className="sans" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280", marginBottom: 10 }}>Key Points</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  {cur.points.map((p, i) => (
+                    <div key={i} style={{ display: "flex", gap: 12, background: "#0f1923", border: "1px solid #1f2937", borderRadius: 12, padding: "13px 16px", alignItems: "flex-start" }}>
+                      <div className="sans" style={{ flexShrink: 0, width: 22, height: 22, borderRadius: "50%", background: cur.accent, color: "#000", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: "bold", marginTop: 1 }}>{i + 1}</div>
+                      <p style={{ fontSize: 14, lineHeight: 1.6, color: "#d1d5db" }}>{p}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Prev / Next */}
+            <div className="sans" style={{ display: "flex", gap: 12, marginTop: 28 }}>
+              {idx > 0 && (
+                <button onClick={() => setActive(sections[idx - 1].id)}
+                  style={{ flex: 1, padding: "13px 0", borderRadius: 12, fontSize: 13, fontWeight: 500, cursor: "pointer", background: "#111827", border: "1px solid #1f2937", color: "#9ca3af", fontFamily: "Arial, sans-serif" }}>
+                  ← Previous
+                </button>
+              )}
+              {idx < sections.length - 1 && (
+                <button onClick={() => setActive(sections[idx + 1].id)}
+                  style={{ flex: 1, padding: "13px 0", borderRadius: 12, fontSize: 13, fontWeight: 600, cursor: "pointer", background: cur.accent, border: "none", color: "#000", fontFamily: "Arial, sans-serif" }}>
+                  Next →
+                </button>
+              )}
+            </div>
+
+            <p className="sans" style={{ textAlign: "center", color: "#374151", fontSize: 11, marginTop: 28, marginBottom: 8 }}>
+              Based on Tafsir by Ayatullah Sayyid Kamal Faqhih Imani &amp; Allamah al-Tabataba'i
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
